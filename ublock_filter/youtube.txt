@@ -1,0 +1,107 @@
+! YouTube Distraction-Free Filter
+! Paste into uBlock Origin -> Dashboard -> My filters
+
+! ============================================================
+! HOME FEED / RECOMMENDATIONS — remove videos entirely
+! ============================================================
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-grid-renderer
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-section-renderer
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-shelf-renderer
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-reel-shelf-renderer
+
+! Trending / Explore — remove entirely
+www.youtube.com##ytd-browse[page-subtype="trending"]
+www.youtube.com##ytd-browse[page-subtype="explore"]
+
+! ============================================================
+! WATCH PAGE SIDEBAR / "NEXT UP" — remove videos entirely
+! ============================================================
+www.youtube.com##ytd-watch-next-secondary-results-renderer
+www.youtube.com##ytd-compact-video-renderer
+
+! ============================================================
+! SEARCH RESULTS — hide thumbnails only, remove Shorts entirely
+! (Channel pages are NOT affected — see bottom of file)
+! ============================================================
+www.youtube.com##ytd-search ytd-thumbnail
+www.youtube.com##ytd-search ytd-playlist-thumbnail
+
+! Remove Shorts from search results
+www.youtube.com##ytd-search ytd-reel-shelf-renderer
+www.youtube.com##ytd-search ytd-reel-item-renderer
+www.youtube.com##ytd-search ytd-video-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-search ytd-grid-video-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-search ytd-rich-item-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-search ytd-horizontal-card-list-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-search ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]
+
+! ============================================================
+! VIDEO PLAYER OVERLAYS / END SCREENS
+! ============================================================
+www.youtube.com##.ytp-ce-element
+www.youtube.com##.ytp-cards-teaser
+www.youtube.com##.ytp-pause-overlay
+www.youtube.com##.ytp-suggested-action
+www.youtube.com##.ytp-autonav-endscreen
+www.youtube.com##.ytp-endscreen-content
+
+! ============================================================
+! NAVIGATION / ATTENTION SEEKERS
+! ============================================================
+www.youtube.com##ytd-guide-entry-renderer a[title="Shorts"]
+www.youtube.com##ytd-mini-guide-entry-renderer a[title="Shorts"]
+www.youtube.com##ytd-guide-entry-renderer a[title="Trending"]
+www.youtube.com##ytd-mini-guide-entry-renderer a[title="Trending"]
+www.youtube.com##ytd-guide-entry-renderer a[title="Explore"]
+www.youtube.com##ytd-mini-guide-entry-renderer a[title="Explore"]
+www.youtube.com##ytd-guide-entry-renderer a[title="Music"]
+www.youtube.com##ytd-mini-guide-entry-renderer a[title="Music"]
+www.youtube.com##ytd-guide-entry-renderer a[title="Live"]
+www.youtube.com##ytd-guide-entry-renderer a[title="Gaming"]
+www.youtube.com##ytd-guide-entry-renderer a[title="News"]
+www.youtube.com##ytd-guide-entry-renderer a[title="Sport"]
+www.youtube.com##ytd-guide-entry-renderer a[title="Learning"]
+www.youtube.com##ytd-guide-entry-renderer a[title="Fashion & Beauty"]
+www.youtube.com##ytd-guide-entry-renderer a[title="Podcasts"]
+www.youtube.com##ytd-guide-entry-renderer a[title="YouTube Premium"]
+www.youtube.com##ytd-guide-entry-renderer a[title="YouTube Music"]
+www.youtube.com##ytd-notification-topbar-button-renderer
+www.youtube.com##ytd-live-chat-frame
+www.youtube.com##ytd-merch-shelf-renderer
+www.youtube.com##ytd-donation-shelf-renderer
+www.youtube.com##ytd-clarification-renderer
+www.youtube.com##ytd-info-panel-content-renderer
+www.youtube.com##ytd-banner-promo-renderer
+www.youtube.com##ytd-statement-banner-renderer
+www.youtube.com##ytd-mealbar-promo-renderer
+www.youtube.com##ytd-background-promo-renderer
+www.youtube.com##ytd-consent-bump-v2-lightbox
+
+! ============================================================
+! OPTIONAL — uncomment as desired
+! ============================================================
+! Comments
+www.youtube.com##ytd-comments#comments
+
+! Engagement panel (transcript etc.)
+! www.youtube.com##ytd-engagement-panel-section-list-renderer
+
+! All popups (may break share/settings dialogs)
+! www.youtube.com##ytd-popup-container
+
+! ============================================================
+! SHORTS PLAYER PAGE — only if you land on /shorts/ directly
+! ============================================================
+www.youtube.com##ytd-reel-video-renderer
+www.youtube.com##ytd-shorts
+www.youtube.com##ytm-shorts-lockup-view-model
+www.youtube.com##.ytp-shorts-mode
+
+! ============================================================
+! CHANNEL PAGES — intentionally left alone
+! No filters target channel pages, so all videos (with thumbnails)
+! and Shorts will display normally when you click on a channel.
+! ============================================================
+
+
