@@ -12,6 +12,9 @@
     pkgs.nextcloud-client
     pkgs.localsend
     pkgs.signal-desktop
+    pkgs.zed-editor
+    pkgs.ghostty
+    pkgs.proton-vpn-cli
     pkgs.kdePackages.kate
 
     # From third-party flake (overlay in configuration.nix)
@@ -21,6 +24,7 @@
     pkgs-unstable.opencode
     pkgs-unstable.opencode-desktop
     pkgs-unstable.claude-code
+    pkgs-unstable.google-chrome
   ];
 
   # Example of a simple declarative program configuration

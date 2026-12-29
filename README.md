@@ -3,7 +3,7 @@
 My NixOS + Home Manager configuration, managed with Nix flakes.
 
 - System and most packages: **NixOS 26.11** (stable)
-- `opencode`, `opencode-desktop`, `claude-code`: **nixos-unstable**
+- `opencode`, `opencode-desktop`, `claude-code`, `google-chrome`: **nixos-unstable**
 - `helium` browser: third-party flake
   [`schembriaiden/helium-browser-nix-flake`](https://github.com/schembriaiden/helium-browser-nix-flake),
   exposed through its overlay as `pkgs.helium`

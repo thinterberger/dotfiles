@@ -50,6 +50,21 @@
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
 
+  # Do not pull in KDE PIM (KMail, Kontact, Akonadi, ...).
+  programs.kde-pim.enable = false;
+
+  # Optional KDE applications from the Plasma 6 module that are not needed.
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    discover
+    elisa
+    khelpcenter
+    krdp
+    plasma-keyboard
+    qrca
+    qtvirtualkeyboard
+    union
+  ];
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "de";
@@ -80,8 +95,12 @@
     extraGroups = [ "networkmanager" "wheel" ];
   };
 
-  # Install firefox.
-  programs.firefox.enable = true;
+  # Start ssh-agent on login and export SSH_AUTH_SOCK.
+  programs.ssh.startAgent = true;
+
+  # NetBird VPN client daemon + CLI.
+  services.netbird.enable = true;
+  services.netbird.ui.enable = false;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
