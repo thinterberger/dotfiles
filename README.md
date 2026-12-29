@@ -4,6 +4,9 @@ My NixOS + Home Manager configuration, managed with Nix flakes.
 
 - System and most packages: **NixOS 26.11** (stable)
 - `opencode`, `opencode-desktop`, `claude-code`: **nixos-unstable**
+- `helium` browser: third-party flake
+  [`schembriaiden/helium-browser-nix-flake`](https://github.com/schembriaiden/helium-browser-nix-flake),
+  exposed through its overlay as `pkgs.helium`
 
 ## Structure
 
@@ -55,5 +58,9 @@ Edit `home/himmel.nix`:
 home.packages = [
   pkgs.ripgrep                     # stable (26.11)
   pkgs-unstable.some-unstable-pkg  # unstable
+  pkgs.helium                      # via overlay from the helium flake
 ];
 ```
+
+Third-party flake inputs are pinned in `flake.lock`; update them (after reviewing
+what changed upstream) with `nix flake update helium`.

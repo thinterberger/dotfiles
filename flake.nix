@@ -13,9 +13,15 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Third-party flake: Helium browser (uses upstream prebuilt binaries)
+    helium = {
+      url = "github:schembriaiden/helium-browser-nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, home-manager, ... }:
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, helium, ... }:
     let
       system = "x86_64-linux";
 
@@ -29,8 +35,8 @@
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
 
-        # Makes pkgs-unstable available in configuration.nix and home.nix
-        specialArgs = { inherit pkgs-unstable; };
+        # Makes pkgs-unstable and third-party flake outputs available in configuration.nix
+        specialArgs = { inherit pkgs-unstable helium; };
 
         modules = [
           ./hosts/nixos/configuration.nix

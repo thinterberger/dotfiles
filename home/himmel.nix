@@ -14,6 +14,9 @@
     pkgs.signal-desktop
     pkgs.kdePackages.kate
 
+    # From third-party flake (overlay in configuration.nix)
+    pkgs.helium
+
     # From unstable (nixos-unstable)
     pkgs-unstable.opencode
     pkgs-unstable.opencode-desktop

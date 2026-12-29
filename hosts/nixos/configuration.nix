@@ -1,7 +1,7 @@
 # System-wide NixOS configuration.
 # User-level configuration (packages, dotfiles) lives in home.nix.
 
-{ config, pkgs, pkgs-unstable, ... }:
+{ config, pkgs, pkgs-unstable, helium, ... }:
 
 {
   imports = [
@@ -11,6 +11,9 @@
 
   # Enable flakes and the new nix command.
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Third-party flake overlay: exposes `pkgs.helium` from the helium flake.
+  nixpkgs.overlays = [ helium.overlays.default ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
