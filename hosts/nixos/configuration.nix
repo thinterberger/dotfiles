@@ -98,9 +98,15 @@
   # Start ssh-agent on login and export SSH_AUTH_SOCK.
   programs.ssh.startAgent = true;
 
+  # Load per-project dev shells (.envrc) automatically; includes nix-direnv.
+  programs.direnv.enable = true;
+
   # NetBird VPN client daemon + CLI.
   services.netbird.enable = true;
   services.netbird.ui.enable = false;
+
+  # Keeps DNS working with NetBird after switching Wi-Fi networks.
+  services.resolved.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
